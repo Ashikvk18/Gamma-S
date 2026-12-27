@@ -330,6 +330,9 @@ def build_tasks() -> None:
         "Create figure export settings checklist",
         "Create colorblind-safe palette checklist",
         "Create final repository audit checklist",
+        "Create gamma-S/DTT figure style guide",
+        "Create disulfide-distance plot template",
+        "Create protonation-state transition diagram",
     ]
     for index, title in enumerate(analysis_items[:45], start=1):
         emit("analysis_visualization", title, f"Complete the analysis/visualization task: {title}.", "medium")
