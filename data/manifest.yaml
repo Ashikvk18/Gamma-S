@@ -1,0 +1,46 @@
+project: gamma-s-crystallin-cataract
+version: 1
+identifiers:
+  protein:
+    name: human gamma-S crystallin
+    uniprot: P22914
+    gene: CRYGS
+    sequence_length_aa: 178
+  structure:
+    pdb_id: "6FD8"
+    description: disulfide-linked human gamma-S crystallin dimer
+    resolution_angstrom: 2.10
+    source: https://www.rcsb.org/structure/6FD8
+  ligand:
+    name: dithiothreitol
+    short_name: DTT
+    zinc_id: ZINC895149
+    zinc20_id: ZINC000000895149
+protonation_states:
+  - id: DTT_sh0
+    description: both thiols deprotonated
+    charge: -2
+  - id: DTT_sh1
+    description: one thiol deprotonated
+    charge: -1
+  - id: DTT_sh2
+    description: neutral DTT
+    charge: 0
+simulation_types:
+  - constant_protonation_md
+  - constant_ph_md
+  - umbrella_sampling
+  - qm_mm
+ph_conditions:
+  - 6.8
+  - 7.0
+  - 7.2
+  - 7.4
+lab_members:
+  - Kaiden Zaborowski
+  - Suhani Patel
+  - Dagmawit Kebede
+  - Ashik Dey Rupak
+sources:
+  drive_gamma_crystallin: https://drive.google.com/drive/u/2/folders/1_zrTQYcsZGG1uwqTKsyWTF0jsp5_J2qu
+  miller_lab_atsu: https://drive.google.com/drive/u/2/folders/0AKydY6LQ7Y04Uk9PVA
