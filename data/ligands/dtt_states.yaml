@@ -1,0 +1,31 @@
+ligand: DTT / dithiothreitol
+source_sheet: GammaS results / DTT tab
+states:
+  DTT_sh0:
+    description: both thiols deprotonated
+    formula: C4H8O2S2--
+    smiles: "C([C@@H]([C@H](C[S-])O)O)[S-]"
+    molecular_weight_g_mol: 152.24
+    tpsa_a2: 40.46
+    consensus_logp: -0.09
+    docking_grid_score: -27.05
+  DTT_sh1:
+    description: one thiol deprotonated
+    formula: C4H9O2S2-
+    smiles: "C([C@@H]([C@H](CS)O)O)[S-]"
+    molecular_weight_g_mol: 153.24
+    tpsa_a2: 79.26
+    consensus_logp: -0.06
+    docking_grid_score: -29.06
+  DTT_sh2:
+    description: neutral DTT
+    formula: C4H10O2S2
+    smiles: "C([C@@H]([C@H](CS)O)O)S"
+    molecular_weight_g_mol: 154.25
+    tpsa_a2: 118.06
+    consensus_logp: 0.01
+    docking_grid_score: -32.36
+simulation_notes:
+  completed_runs: 1000
+  cluster: Palmetto
+  responsible_initial_runs: Kaiden
