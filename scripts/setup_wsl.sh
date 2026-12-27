@@ -9,7 +9,7 @@ fi
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-echo "Setting up Gamma-D crystallin analysis environment in $REPO_ROOT"
+echo "Setting up Gamma-S crystallin analysis environment in $REPO_ROOT"
 
 if ! command -v python3 >/dev/null 2>&1; then
   echo "python3 is required. Install Ubuntu packages with sudo after reviewing this script." >&2
@@ -28,11 +28,16 @@ python -m pip install -r requirements.txt
 
 cat <<'EOF'
 
-Setup complete. Activate the environment with:
+Python environment setup complete. Activate it with:
 
   source .venv/bin/activate
 
-Then verify the installation with:
+Verify with:
 
-  python -c "import Bio, MDAnalysis, numpy, pandas; print('environment ok')"
+  python scripts/check_environment.py
+
+Optional external tools used by the lab workflow include ChimeraX, VMD,
+DOCK6, AmberTools/AMBER, cpptraj, and ORCA. Install or load those through
+your HPC/module system when needed; this script only prepares the Python
+environment.
 EOF
