@@ -1,0 +1,17 @@
+job_id: job-009
+system: apo
+condition: md
+condition_type: constant_protonation_md
+ph: n/a
+replicate: rep2
+segment: 4
+segment_length_ns: 200
+engine: amber/openmm
+structure: data/raw/6FD8.pdb1
+system_input: simulations/systems/apo/system.yaml
+leap_input: simulations/systems/apo/leap.in
+output_prefix: runs/apo/md/rep2/seg4
+status: configured
+notes: >
+  200 ns segment; concatenate seg1-seg5 for the full 1000 ns job set.
+  CpHMD conditions require the AS4/GL4-renamed PDB before tleap.
