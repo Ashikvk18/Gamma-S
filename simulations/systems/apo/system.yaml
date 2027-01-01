@@ -1,0 +1,11 @@
+id: apo
+description: gamma-S crystallin dimer without ligand
+structure: data/raw/6FD8.pdb1
+cphmd_pdb: pdbs/6fd8_cph.pdb
+build_inputs:
+  - leap.in
+expected_outputs:
+  - apo.prmtop
+  - apo.inpcrd
+  - apo_solvated.pdb
+conditions: [md, cphmd_ph68, cphmd_ph70, cphmd_ph72, cphmd_ph74]
