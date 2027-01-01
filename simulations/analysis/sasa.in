@@ -1,0 +1,6 @@
+# cpptraj — SASA over the cysteine/disulfide region (residues 22,24,26,82)
+parm system.prmtop
+trajin prod.nc 1 last 10
+surf out sasa_all.csv
+surf out sasa_cys_region.csv mask :22,24,26,82
+run
