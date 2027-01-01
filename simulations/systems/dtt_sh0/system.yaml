@@ -1,0 +1,18 @@
+id: dtt_sh0
+description: gamma-S dimer + DTT both thiols deprotonated (charge -2)
+structure: data/raw/6FD8.pdb1
+ligand:
+  name: DTT_sh0
+  formula: C4H8O2S2--
+  charge: -2
+  docking_grid_score: -27.05
+cphmd_pdb: pdbs/6fd8_cph.pdb
+build_inputs:
+  - leap.in
+  - dtt_sh0.mol2 (from Scripts/docking/dtt_sh0)
+  - dtt_sh0.frcmod (GAFF)
+expected_outputs:
+  - dtt_sh0.prmtop
+  - dtt_sh0.inpcrd
+  - dtt_sh0_solvated.pdb
+conditions: [md, cphmd_ph68, cphmd_ph70, cphmd_ph72, cphmd_ph74]
