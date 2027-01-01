@@ -1,0 +1,5 @@
+# cpptraj — radius of gyration, protein-only and protein+ligand
+parm system.prmtop
+trajin prod.nc 1 last 10
+radgyr out rgyr.csv @CA
+run
