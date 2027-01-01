@@ -1,0 +1,4 @@
+state,description,formula,charge,molecular_weight_g_mol,tpsa_a2,consensus_logp,docking_grid_score,smiles
+DTT_sh0,both thiols deprotonated,C4H8O2S2--,-2,152.24,40.46,-0.09,-27.05,C([C@@H]([C@H](C[S-])O)O)[S-]
+DTT_sh1,one thiol deprotonated,C4H9O2S2-,-1,153.24,79.26,-0.06,-29.06,C([C@@H]([C@H](CS)O)O)[S-]
+DTT_sh2,neutral DTT,C4H10O2S2,0,154.25,118.06,0.01,-32.36,C([C@@H]([C@H](CS)O)O)S
