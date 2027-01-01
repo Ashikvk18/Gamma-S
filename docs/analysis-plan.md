@@ -2,15 +2,18 @@
 
 ## Near-term analyses
 
-1. PDB ingestion and validation
-   - Download `6FD8.pdb`
-   - Parse chains, residues, heteroatoms, and disulfide bonds
-   - Confirm biological assembly and residue numbering
+1. PDB ingestion and validation — DONE
+   - Downloaded `6FD8.pdb` (asymmetric unit) and `6FD8.pdb1` (biological assembly 1)
+   - Parsed chains, residues, heteroatoms, and disulfide bonds
+   - Confirmed biological assembly is a dimer; chain B requires the REMARK 350
+     BIOMT translation before inter-chain distances are meaningful
 
-2. Cysteine/disulfide mapping
-   - Identify all cysteine SG atoms
-   - Compute SG-SG distances across chains
-   - Flag candidate disulfide bonds and non-bonded close contacts
+2. Cysteine/disulfide mapping — DONE (first pass)
+   - Identified 14 cysteine SG atoms (7 per chain)
+   - Computed SG-SG distances across chains in biological assembly 1
+   - Confirmed SSBOND records: A22–A26, A24–B24, B22–B26
+   - Flagged Cys82 as a non-bonded cysteine within ~4–5 Å of the disulfide motif
+   - Outputs: `analysis/cysteine_pairs*.csv`, `analysis/disulfide_summary.md`
 
 3. DTT state tracking
    - Map `DTT_sh0`, `DTT_sh1`, and `DTT_sh2` to protonation states
@@ -37,13 +40,16 @@
 
 ## Expected outputs
 
-- `analysis/cysteine_pairs.csv`
-- `analysis/disulfide_summary.md`
-- `analysis/dtt_states.csv`
-- `analysis/cphmd_runs.csv`
-- `analysis/trajectory_metrics.csv`
+- `analysis/cysteine_pairs.csv` — DONE (asymmetric unit)
+- `analysis/cysteine_pairs_assembly1.csv` — DONE (biological assembly 1)
+- `analysis/disulfide_summary.md` — DONE
+- `analysis/dtt_states.csv` — DONE
+- `analysis/cphmd_conditions.csv` — DONE
+- `analysis/cphmd_runs.csv` — pending trajectory/run metadata
+- `analysis/trajectory_metrics.csv` — pending trajectories
 - `analysis/figures/*.png`
 - `analysis/reports/*.md`
+- `analysis/work-orders/*.md` — per-backlog-task analysis work orders
 
 ## Reproducibility requirements
 
