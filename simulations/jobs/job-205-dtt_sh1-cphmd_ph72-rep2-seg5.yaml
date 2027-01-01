@@ -1,0 +1,17 @@
+job_id: job-205
+system: dtt_sh1
+condition: cphmd_ph72
+condition_type: constant_ph_md
+ph: 7.2
+replicate: rep2
+segment: 5
+segment_length_ns: 200
+engine: amber/openmm
+structure: data/raw/6FD8.pdb1
+system_input: simulations/systems/dtt_sh1/system.yaml
+leap_input: simulations/systems/dtt_sh1/leap.in
+output_prefix: runs/dtt_sh1/cphmd_ph72/rep2/seg5
+status: configured
+notes: >
+  200 ns segment; concatenate seg1-seg5 for the full 1000 ns job set.
+  CpHMD conditions require the AS4/GL4-renamed PDB before tleap.
