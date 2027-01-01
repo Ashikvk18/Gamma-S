@@ -1,0 +1,15 @@
+# tleap input — apo gamma-S crystallin dimer (PDB 6FD8, biological assembly 1)
+# For CpHMD runs use the AS4/GL4-renamed PDB from the lab conversion workflow.
+source leaprc.protein.ff14SB
+source leaprc.water.tip3p
+
+mol = loadpdb 6fd8_cph.pdb
+check mol
+
+solvatebox mol TIP3PBOX 12.0
+addions mol Na+ 0
+addions mol Cl- 0
+
+saveamberparm mol apo.prmtop apo.inpcrd
+savepdb mol apo_solvated.pdb
+quit
