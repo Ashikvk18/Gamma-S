@@ -1,0 +1,23 @@
+# AMBER QM/MM input — DTT/Asp/Cys mechanism region
+# QM region per lab QM_Region notes: 38 QM atoms, 659 mobile MM atoms,
+# 32,317 fixed MM/solvent atoms. ORCA backend for the QM layer.
+&cntrl
+  imin=0, ntx=5, irest=1,
+  nstlim=50000, dt=0.001,
+  ntwx=1000, ntpr=1000,
+  cut=8.0, ntb=2, ntp=1,
+  temp0=298.15, gamma_ln=2.0,
+  ifqmmm=1, qmmm_int=1,
+  qmmm_adiabatic=0,
+  verbosity=1,
+&end
+# QM atoms: DTT-S2, DTT-H10, Asp22-OD2, Cys24-SG(A), Cys24-SG(B)
+# (residue numbering per pdb_to_cph_conversion output; verify against
+#  6fd8_cph.pdb before production runs — see docs/qm-region.md)
+&qm
+   qm_theory='orca', qmcharge=-2, qmspin=1,
+   qm_residues=':24,124',
+   qm_atoms=':24@SG,:124@SG,:22@OD2',
+   qm_link_atoms=':24@CB,:124@CB,:22@CG',
+   verbosity=1,
+&end
