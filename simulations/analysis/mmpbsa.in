@@ -1,0 +1,8 @@
+# cpptraj — MMPBSA-style binding estimate for DTT states (apo reference)
+# Requires explicit solvent trajectories; run per DTT_shX system.
+parm system.prmtop
+trajin prod.nc 1 last 10 strip :WAT,Na+,Cl-
+trajout traj_no solvent.nc
+run
+# Then: MMPBSA.py -O -i mmpbsa.in -cp system.prmtop -rp receptor.prmtop \
+#   -lp dtt_ligand.prmtop -y traj_no solvent.nc
