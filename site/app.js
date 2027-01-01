@@ -31,6 +31,22 @@
     <tbody>${(data.identifiers || []).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</tbody>
   `);
 
+  const ar = data.analysisResults || {};
+  setHTML("analysis-note", ar.structureFile
+    ? `Scan of ${esc(ar.structureFile)} (${esc(ar.assembly || "biological assembly")}): ${esc(ar.cysteineSGAtoms)} cysteine SG atoms, ${esc(ar.candidatePairs)} SG–SG pairs ≤ 10 Å.`
+    : "");
+  setHTML("disulfide-table", `
+    <thead><tr><th>Pair</th><th>Type</th><th>SG–SG distance</th><th>Evidence</th></tr></thead>
+    <tbody>${(ar.confirmedDisulfides || []).map(([pair, type, dist, ev]) => `<tr><td><strong>${esc(pair)}</strong></td><td>${esc(type)}</td><td>${esc(dist)}</td><td>${esc(ev)}</td></tr>`).join("")}</tbody>
+  `);
+  setHTML("contact-table", `
+    <thead><tr><th>Pair</th><th>SG–SG distance</th></tr></thead>
+    <tbody>${(ar.notableContacts || []).map(([pair, dist]) => `<tr><td>${esc(pair)}</td><td>${esc(dist)}</td></tr>`).join("")}</tbody>
+  `);
+  setHTML("analysis-notes", (ar.notes || []).map((n, i) => `
+    <article class="card"><span class="tag">Note ${i + 1}</span><p>${esc(n)}</p></article>
+  `).join(""));
+
   setHTML("workflow-list", (data.workflow || []).map(([title, desc]) => `
     <li><div><strong>${esc(title)}</strong><span>${esc(desc)}</span></div></li>
   `).join(""));
