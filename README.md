@@ -28,7 +28,10 @@ Source materials:
 - `scripts/check_environment.py` — verifies Python and optional external tools
 - `scripts/fetch_pdb.py` — downloads PDB structures from RCSB
 - `scripts/cysteine_disulfide_scan.py` — scans PDB files for cysteine SG pairs
+- `scripts/generate_research_backlog.py` — generates the research backlog markdown files
+- `scripts/build_showcase_site.py` — builds the static task-card site
 - `analysis/` — generated analysis outputs
+- `site/` — static showcase website
 
 ## Environment setup
 
