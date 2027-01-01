@@ -1,0 +1,15 @@
+# DOCK6 input — DTT_sh0 (both thiols deprotonated)
+# Receptor/grid files produced by the Gamma-S 101 Chimera/DOCK6 prep step.
+ligand_atom_file   dtt_sh0.mol2
+receptor_site_file grid.nrg
+parameters_file    params.din
+orientation_minimizer ramdbase.minimize
+score_function_grid_score gridscore
+score_function_grid_score_parameter_file gridscore.in
+initial_positioning random
+single_orientations_per_ligand 1000
+max_orientations 5000
+write_orientations no
+dump_orientations oversampled_orientations.dump
+write_scores rank_by_gridscore rank_scores_by_gridscore.csv
+write_poses rank_poses_by_gridscore rank_poses_by_gridscore.mol2
