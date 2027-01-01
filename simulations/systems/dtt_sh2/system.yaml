@@ -1,0 +1,18 @@
+id: dtt_sh2
+description: gamma-S dimer + neutral DTT (charge 0)
+structure: data/raw/6FD8.pdb1
+ligand:
+  name: DTT_sh2
+  formula: C4H10O2S2
+  charge: 0
+  docking_grid_score: -32.36
+cphmd_pdb: pdbs/6fd8_cph.pdb
+build_inputs:
+  - leap.in
+  - dtt_sh2.mol2 (from Scripts/docking/dtt_sh2)
+  - dtt_sh2.frcmod (GAFF)
+expected_outputs:
+  - dtt_sh2.prmtop
+  - dtt_sh2.inpcrd
+  - dtt_sh2_solvated.pdb
+conditions: [md, cphmd_ph68, cphmd_ph70, cphmd_ph72, cphmd_ph74]
