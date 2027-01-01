@@ -1,0 +1,6 @@
+# cpptraj — per-residue RMSF (flexibility around disulfide region)
+parm system.prmtop
+trajin prod.nc 1 last 10
+rms first @CA
+atomicfluct out rmsf_residue.csv @CA byres
+run
