@@ -1,0 +1,7 @@
+# cpptraj — key distances: inter-chain disulfide, DTT to Cys24, DTT to Asp22
+parm system.prmtop
+trajin prod.nc 1 last 10
+distance interchain_SS :24@SG :124@SG out dist_ss_interchain.csv
+distance dtt_cys24 :DTT&!@H* :24@SG out dist_dtt_cys24.csv avgout dist_dtt_cys24_avg.csv
+distance dtt_asp22 :DTT&!@H* :22@OD2 out dist_dtt_asp22.csv avgout dist_dtt_asp22_avg.csv
+run
