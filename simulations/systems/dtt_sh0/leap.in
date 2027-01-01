@@ -1,0 +1,20 @@
+# tleap input — gamma-S dimer + DTT_sh0 (both thiols deprotonated, charge -2)
+# Requires dtt_sh0.mol2 + dtt_sh0.frcmod (GAFF parameters) from the docking prep.
+source leaprc.protein.ff14SB
+source leaprc.gaff
+source leaprc.water.tip3p
+
+mol = loadpdb 6fd8_cph.pdb
+loadamberparams dtt_sh0.frcmod
+dtt = loadmol2 dtt_sh0.mol2
+
+complex = combine { mol dtt }
+check complex
+
+solvatebox complex TIP3PBOX 12.0
+addions complex Na+ 0
+addions complex Cl- 0
+
+saveamberparm complex dtt_sh0.prmtop dtt_sh0.inpcrd
+savepdb complex dtt_sh0_solvated.pdb
+quit
