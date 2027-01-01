@@ -1,0 +1,51 @@
+project: gamma-s-crystallin-cataract
+kind: simulation_job_matrix
+version: 1
+structure:
+  pdb_id: "6FD8"
+  assembly: biological_assembly_1
+  file: data/raw/6FD8.pdb1
+systems:
+  - id: apo
+    description: gamma-S crystallin dimer, no ligand
+    ligand: null
+  - id: dtt_sh0
+    description: DTT both thiols deprotonated (charge -2)
+    ligand: DTT_sh0
+  - id: dtt_sh1
+    description: DTT one thiol deprotonated (charge -1)
+    ligand: DTT_sh1
+  - id: dtt_sh2
+    description: neutral DTT (charge 0)
+    ligand: DTT_sh2
+conditions:
+  - id: md
+    type: constant_protonation_md
+    ph: null
+  - id: cphmd_ph68
+    type: constant_ph_md
+    ph: 6.8
+  - id: cphmd_ph70
+    type: constant_ph_md
+    ph: 7.0
+  - id: cphmd_ph72
+    type: constant_ph_md
+    ph: 7.2
+  - id: cphmd_ph74
+    type: constant_ph_md
+    ph: 7.4
+replicates: [rep1, rep2, rep3]
+segments_per_job: 5
+segment_length_ns: 200
+total_length_per_jobset_ns: 1000
+total_jobs: 300
+engines:
+  build: tleap
+  md: amber/openmm
+  analysis: cpptraj + MDAnalysis
+  qmmm: amber-qmmm + orca
+status: configured
+notes: >
+  Job definitions only. Trajectory outputs are not stored in this repo.
+  CpHMD runs require the AS4/GL4 residue-renamed PDB from the lab conversion
+  workflow before tleap system building.
