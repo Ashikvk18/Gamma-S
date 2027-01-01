@@ -1,0 +1,16 @@
+source: docs/qm-region.md + QM!/QM_Region lab notes
+qm_method: orca
+qm_atoms_total: 38
+mobile_mm_atoms: 659
+fixed_mm_atoms: 32317
+atoms_of_interest:
+  - DTT-S2
+  - DTT-H10
+  - Asp22-OD2
+  - Cys24-SG (chain A)
+  - Cys24-SG (chain B)
+notes: >
+  The lab notes list Cys21/Cys195 SG atoms; those numbers likely come from a
+  different residue numbering (gamma-D or an older construct). For gamma-S
+  6FD8 the inter-chain disulfide is Cys24(A)-Cys24(B); verify atom indices
+  against the tleap-generated prmtop before running QM/MM.
