@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gamma-S Crystallin &amp; Cataract Formation</title>
+  <meta name="description" content="Static showcase for the Miller Lab gamma-S crystallin, DTT, disulfide, and cataract computational research project." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">γS·Cataract</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#identifiers">Identifiers</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#simulations">Simulations</a>
+        <a href="#dtt">DTT States</a>
+        <a href="#qm-mm">QM/MM</a>
+        <a href="#literature">Literature</a>
+        <a href="#team">Team</a>
+        <a href="#resources">Resources</a>
+        <a class="nav-cta" href="generated/index.html">300 Tasks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Miller Lab · A.T. Still University · Dr. Bill Miller</p>
+          <h1>Human Gamma-S Crystallin and Cataract Formation</h1>
+          <p class="lead">
+            A computational research showcase for gamma-S crystallin aggregation,
+            disulfide chemistry, DTT-mediated disulfide reduction, constant-pH
+            dynamics, umbrella sampling, and QM/MM modeling.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#workflow">View workflow</a>
+            <a class="button" href="generated/index.html">Browse task cards</a>
+            <a class="button ghost" href="../docs/gamma-s-101-protocol.md">Protocol notes</a>
+          </div>
+          <div class="hero-badges" id="hero-badges"></div>
+        </div>
+        <div class="hero-panel" aria-label="Project status panel">
+          <div class="panel-title">Project snapshot</div>
+          <div class="stat-grid" id="stat-grid"></div>
+          <div class="pipeline" id="pipeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <div class="wrap">
+        <h2>Overview</h2>
+        <p>
+          The project investigates how human gamma-S crystallin (<code>CRYGS</code>, UniProt
+          <code>P22914</code>) forms disulfide-linked dimers and aggregates under oxidative
+          stress, using PDB <code>6FD8</code> as the structural model and DTT
+          (<code>ZINC895149</code>) as the disulfide-reducing ligand.
+        </p>
+        <div class="card-grid" id="overview-cards"></div>
+      </div>
+    </section>
+
+    <section id="identifiers" class="section alt">
+      <div class="wrap">
+        <h2>Key identifiers</h2>
+        <div class="table-wrap">
+          <table id="identifier-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section">
+      <div class="wrap">
+        <h2>Computational workflow</h2>
+        <ol class="workflow-list" id="workflow-list"></ol>
+      </div>
+    </section>
+
+    <section id="simulations" class="section alt">
+      <div class="wrap">
+        <h2>Simulation matrix</h2>
+        <p class="section-note">
+          Systems, conditions, and analysis types tracked by the lab workflow.
+        </p>
+        <div id="simulation-matrix"></div>
+      </div>
+    </section>
+
+    <section id="dtt" class="section">
+      <div class="wrap">
+        <h2>DTT protonation states</h2>
+        <div class="table-wrap">
+          <table id="dtt-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="qm-mm" class="section alt">
+      <div class="wrap">
+        <h2>QM/MM region</h2>
+        <div class="card-grid three" id="qm-cards"></div>
+      </div>
+    </section>
+
+    <section id="literature" class="section">
+      <div class="wrap">
+        <h2>Literature coverage</h2>
+        <div class="chip-cloud" id="literature-chips"></div>
+        <h3>Backlog categories</h3>
+        <div class="bars" id="category-bars"></div>
+      </div>
+    </section>
+
+    <section id="team" class="section alt">
+      <div class="wrap">
+        <h2>Team</h2>
+        <div class="card-grid" id="team-grid"></div>
+      </div>
+    </section>
+
+    <section id="resources" class="section">
+      <div class="wrap">
+        <h2>Repository resources</h2>
+        <div class="card-grid" id="resource-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Static showcase generated for the Gamma-S crystallin research repository.</p>
+      <p><a href="https://github.com/Ashikvk18/Gamma-S">github.com/Ashikvk18/Gamma-S</a></p>
+    </div>
+  </footer>
+
+  <script src="data/site-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
