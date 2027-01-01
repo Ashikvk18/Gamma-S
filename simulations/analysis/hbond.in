@@ -1,0 +1,6 @@
+# cpptraj — hydrogen bonds involving DTT and disulfide-region residues
+parm system.prmtop
+trajin prod.nc 1 last 10
+hbond DTT_hbonds out hbond_dtt.csv avgout hbond_dtt_avg.csv \
+    donormask :DTT&!@H* acceptormask :DTT&!@H* dist 3.0 angle 135.0
+run
