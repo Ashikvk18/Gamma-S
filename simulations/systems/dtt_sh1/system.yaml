@@ -1,0 +1,18 @@
+id: dtt_sh1
+description: gamma-S dimer + DTT one thiol deprotonated (charge -1)
+structure: data/raw/6FD8.pdb1
+ligand:
+  name: DTT_sh1
+  formula: C4H9O2S2-
+  charge: -1
+  docking_grid_score: -29.06
+cphmd_pdb: pdbs/6fd8_cph.pdb
+build_inputs:
+  - leap.in
+  - dtt_sh1.mol2 (from Scripts/docking/dtt_sh1)
+  - dtt_sh1.frcmod (GAFF)
+expected_outputs:
+  - dtt_sh1.prmtop
+  - dtt_sh1.inpcrd
+  - dtt_sh1_solvated.pdb
+conditions: [md, cphmd_ph68, cphmd_ph70, cphmd_ph72, cphmd_ph74]
