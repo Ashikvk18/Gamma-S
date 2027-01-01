@@ -21,8 +21,33 @@ window.SITE_DATA = {
     ["3", "DTT protonation states"],
     ["4", "constant-pH conditions"],
     ["4", "simulation types"],
+    ["14", "cysteine SG atoms in 6FD8"],
+    ["3", "confirmed disulfide bonds"],
     ["4", "team members"],
   ],
+  analysisResults: {
+    structureFile: "data/raw/6FD8.pdb1",
+    assembly: "Biological Assembly 1",
+    cysteineSGAtoms: 14,
+    candidatePairs: 23,
+    confirmedDisulfides: [
+      ["A22–A26", "intra-chain (A)", "2.037 Å", "SSBOND + assembly scan"],
+      ["A24–B24", "inter-chain", "2.035 Å", "SSBOND + assembly scan"],
+      ["B22–B26", "intra-chain (B)", "2.036 Å", "SSBOND + assembly scan"],
+    ],
+    notableContacts: [
+      ["A22–A82", "3.73 Å"],
+      ["A26–A82", "4.73 Å"],
+      ["B22–B82", "3.59 Å"],
+      ["B26–B82", "4.48 Å"],
+      ["A26–B26", "5.65 Å"],
+    ],
+    notes: [
+      "Inter-chain distances require biological assembly 1; the asymmetric unit places chain B ~50 Å away before the REMARK 350 BIOMT translation.",
+      "Cys114 and Cys129 are the free cysteines with no SG–SG partner within 10 Å.",
+      "Cys82 sits within ~4–5 Å of the Cys22/Cys26 disulfide motif on each chain and is a candidate for oxidative modification.",
+    ],
+  },
   workflow: [
     ["Ingest structures", "Download PDB 6FD8 and DTT ligand files; validate chains, residues, and identifiers."],
     ["Prepare protein", "Clean PDB, add hydrogens/charges, generate receptor surface, sphere, and grid files."],
@@ -86,6 +111,8 @@ window.SITE_DATA = {
     ["Analysis plan", "../docs/analysis-plan.md", "Planned analyses and expected outputs."],
     ["Data manifest", "../data/manifest.yaml", "Structures, ligands, states, and conditions."],
     ["DTT states", "../data/ligands/dtt_states.yaml", "DTT protonation-state properties."],
+    ["Disulfide summary", "../analysis/disulfide_summary.md", "Confirmed 6FD8 disulfides and cysteine contacts."],
+    ["Cysteine pairs (assembly 1)", "../analysis/cysteine_pairs_assembly1.csv", "SG–SG distances ≤ 10 Å in the biological dimer."],
     ["Generated task cards", "generated/index.html", "300 granular research-backlog cards."],
   ],
 };
